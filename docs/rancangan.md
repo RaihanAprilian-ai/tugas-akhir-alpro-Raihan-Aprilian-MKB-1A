@@ -106,6 +106,7 @@ int main (void){
     return 0;
 }
 ```
+
 ## Satu kendala yang saya alami
 * banyak sekali text yang typo hingga tidak terbaca oleh sistem dan membuat nya menjadi error dan tidak bisa di jalankan. 
 
