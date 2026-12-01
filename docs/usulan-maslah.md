@@ -26,7 +26,7 @@ Pengguna parkir bisa gampang menemukan slot parkir yang kosong jadi nya mempersi
 
 ### Rencana atribut `struct` 
 | Nama Aribut      | Tipe Data | Keterangan                                                                    |
-|------------------|-----------|-------------------------------------------------------------------------------|
+|:-----------------|:----------|:------------------------------------------------------------------------------|
 | `nomorSlot`      | `int`     | Nomor untuk slot parkiran                                                     |
 | `lantai`         | `int`     | Berapa lantai parkiran ini (contoh: 2 lantai)                                 |
 | `jenisKendaraan` | `char`    | Jenis kendaraan yang masuk ke dalam parkiran nya itu apa (contoh: motor/mobil)|
