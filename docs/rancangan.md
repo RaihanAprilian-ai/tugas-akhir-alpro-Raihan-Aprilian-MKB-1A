@@ -100,8 +100,14 @@ int main (void){
     if (idx != -1 && slots[idx].terisi == 0){
         slots[idx].terisi = 1;
         strcpy(slots[idx].platNomor, "B9999XY");
-        printf("Berhasil parkir di lantai %d Slot #%d\n\n", lantai, slot);
+        printf("Berhasil parkir di lantai %d Slot #%02d\n\n", lantai, slot);
     }
     tampilkanSemuaSlot(slots, KAPASITAS_SLOT);
     return 0;
 }
+```
+## Satu kendala yang saya alami
+* banyak sekali text yang typo hingga tidak terbaca oleh sistem dan membuat nya menjadi error dan tidak bisa di jalankan. 
+
+## Upaya Perbaikan 
+* dengan cara mengetes kode ini dan melihat apa saja yang tidak terdeklarasi karena typo lalu saya revisi kembali dan mengetesnya hingga bisa di jalankan,
