@@ -41,9 +41,9 @@ typedef struct {
     char jenisKendaraan[10];
     int terisi;
     char platNomor[15];
-} SlotParkir;
+} slotParkir;
 
-void muatDataAwal(SlotParkir slots[], int n) {
+void muatDataAwal(slotParkir slots[], int n) {
     for (int i = 0; i < n; i++) {
         if (i < 12) {
             slots[i].lantai = 1;
@@ -57,3 +57,16 @@ void muatDataAwal(SlotParkir slots[], int n) {
         slots[i].terisi = 0;
         strcpy(slots[i].platNomor, "-");
     }
+}
+int cariSlotTeertentu(const slotParkir slots[], int n, int targetLantai, int targetSlot){
+    for (int i = 0; i < n; i++){
+        if (slots[i].lantai == targetLantai && slots[i].nomorSlot == targetSlot){
+            retun i;
+        }
+    }
+}
+void tampilkanSemuaSlot(const slotParkir slots{}, int n){
+    for (int i = 0; i < n; i++){
+        printf ("lantai %d | slot #%02d | %-5s | %-6s | plat: %s\n", slots[i].lantai, slots[i].nomorSlot, slots[i].jenisKendaraan, slots[i].terisi ? "TERISI" : "KOSONG", slots[i].platNomor);
+    }
+}
