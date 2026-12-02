@@ -53,3 +53,27 @@ int cariSlotTertentu(const slotParkir slots[], int n, int targetLantai, int targ
     }
     return -1;
 }
+
+void urutkanBerdasarkanStatus (slotParkir slots[], int n){
+    for (int i = 0; i < n -1; i++){
+       for (int j = 0; j < n - 1 - i; j++){
+        int harusTukar = 0;
+
+        if (slots[j].terisi < slots[j + 1].terisi){
+            harusTukar = 1; 
+        }else if (slots[j].terisi == slots[j + 1].terisi){
+            if (slots[j].lantai > slots[j + 1].lantai){
+                harusTukar = 1;
+            }else if (slots[j].lantai == slots[j + 1].lantai && slots[j].nomorSlot > slots[j + 1].nomorSlot){
+                harusTukar = 1;
+            } 
+        }
+
+        if (harusTukar){
+            slotParkir temp = slots[j];
+            slots[j] = slots[j +1];
+            slots[j + 1] = temp;
+        }
+       } 
+    }
+}
