@@ -77,3 +77,15 @@ void urutkanBerdasarkanStatus (slotParkir slots[], int n){
        } 
     }
 }
+
+void cetakTiket(const slotParkir *slot){
+    printf("\n==============================================\n");
+    printf("              TIKET PARKIR RESMI              \n");
+    printf("==============================================\n");
+    printf(" Lantai          : Lantai %d\n", slot->lantai);
+    printf(" Nomor Slot      : #%d\n", slot->nomorSlot);
+    printf(" Jenis Kendaraan : %s\n", slot->jenisKendaraan);
+    printf(" Plat Nomor      : %s\n", slot->platNomor);
+    printf(" Status          : TERISI\n");
+    printf("==============================================\n\n");
+}
