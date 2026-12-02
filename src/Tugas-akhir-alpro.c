@@ -44,3 +44,12 @@ void muatDataAwal(slotParkir slots[], int n) {
         }
     }
 }
+
+int cariSlotTertentu(const slotParkir slots[], int n, int targetLantai, int targetSlot){
+    for(int i = 0; i < n; i++){
+        if (slots[i].lantai == targetLantai && slots[i].nomorSlot == targetSlot){
+            return i;
+        }
+    }
+    return -1;
+}
