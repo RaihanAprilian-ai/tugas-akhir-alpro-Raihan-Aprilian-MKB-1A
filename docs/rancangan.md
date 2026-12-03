@@ -2,7 +2,7 @@
 
 ## Flowchart
 
-[flowchart](../image/Tugas%20Akhir%20Alpro.drawio%20(1).png)
+[flowchart](./image/Flowchart%20alpro.drawio%20(2).png)
 
 ## Rancangan struct 
 
