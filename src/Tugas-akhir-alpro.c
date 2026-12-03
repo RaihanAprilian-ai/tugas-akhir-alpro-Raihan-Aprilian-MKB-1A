@@ -68,7 +68,6 @@ void urutkanBerdasarkanStatus (slotParkir slots[], int n){
                 harusTukar = 1;
             } 
         }
-
         if (harusTukar){
             slotParkir temp = slots[j];
             slots[j] = slots[j +1];
@@ -89,3 +88,58 @@ void cetakTiket(const slotParkir *slot){
     printf(" Status          : TERISI\n");
     printf("==============================================\n\n");
 }
+
+void parkirPilihanOperator(slotParkir slots[], int n) {
+    int jenisPilih;
+    char jenisDicari[10];
+    char platInput[15];
+    int targetLantai, targetSlot;
+
+    printf("Pilih jenis kendaraan (1 = MOTOR, 2 = MOBIL): ");
+    if (scanf("%d", &jenisPilih) != 1) {
+        while (getchar() != '\n');
+        printf("Input jenis kendaraan tidak valid.\n\n");
+        return;
+    }
+    if (jenisPilih == 1) {
+        strcpy(jenisDicari, "MOTOR");
+    } else if (jenisPilih == 2) {
+        strcpy(jenisDicari, "MOBIL");
+    } else {
+        printf("Pilihan di luar rentang (gunakan 1 atau 2).\n\n");
+        return;
+    }
+    printf("Masukkan plat nomor (tanpa spasi, maks 14 karakter): ");
+    scanf("%14s", platInput);
+    printf("Masukkan lantai tujuan (1 atau 2): ");
+    if (scanf("%d", &targetLantai) != 1) {
+        while (getchar() != '\n');
+        printf("Input lantai harus berupa angka.\n\n");
+        return;
+    }
+    printf("Masukkan nomor slot tujuan (1 - 12): ");
+    if (scanf("%d", &targetSlot) != 1) {
+        while (getchar() != '\n');
+        printf("Input nomor slot harus berupa angka.\n\n");
+        return;
+    }
+    int idx = cariSlotTertentu(slots, n, targetLantai, targetSlot);
+    if (idx == -1) {
+        printf("\nSlot #%d di Lantai %d tidak ditemukan / di luar rentang.\n\n", targetSlot, targetLantai);
+        return;
+    }
+    if (strcmp(slots[idx].jenisKendaraan, jenisDicari) != 0) {
+        printf("\nJenis kendaraan tidak sesuai! Slot #%d di Lantai %d khusus untuk %s.\n\n",
+               targetSlot, targetLantai, slots[idx].jenisKendaraan);
+        return;
+    }
+    if (slots[idx].terisi != 0) {
+        printf("\nSlot #%d di Lantai %d sudah terisi oleh kendaraan %s.\n\n",
+               targetSlot, targetLantai, slots[idx].platNomor);
+        return;
+    }
+    slots[idx].terisi = 1;
+    strcpy(slots[idx].platNomor, platInput);
+    cetakTiket(&slots[idx]);
+}
+
