@@ -20,4 +20,4 @@
 * Membuat kode `void parkirPilihanOperator` dan menyelesaikan beberapa masalah saat membuat kode ini
 * Membuat code `main` agar bisa menyelesaikan masalah kodingian di Visual Studio Code, bukan di online compiler lagi 
 * Membuat kode untuk menampilkan semua slot parkir yang kosong dan yang terisi, juga membereskan masalah undifined saat membuat fungsi ini.
-*
+* Menambahkan validator ketika menginput plat nomor lebih dari 14 karakter atau ada **spasi** atau **tab** saat memasukan plat nomor.

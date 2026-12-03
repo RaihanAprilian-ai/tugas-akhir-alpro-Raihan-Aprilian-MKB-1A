@@ -110,7 +110,28 @@ void parkirPilihanOperator(slotParkir slots[], int n) {
         return;
     }
     printf("Masukkan plat nomor (tanpa spasi, maks 14 karakter): ");
-    scanf("%14s", platInput);
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF);
+
+    size_t len = strlen(platInput);
+    if (len > 0 && platInput[len - 1] == '\n') {
+        platInput[len - 1] = '\0';
+        len--;
+    } else if (len == sizeof(platInput) - 1) {
+        while ((ch = getchar()) != '\n' && ch != EOF);
+        printf("Plat nomor tidak valid: maksimal 14 karakter.\n\n");
+        return;
+    }
+    if (len == 0) {
+        printf("Plat nomor tidak boleh kosong.\n\n");
+        return;
+    }
+    for (size_t i = 0; i < len; i++) {
+        if (platInput[i] == ' ' || platInput[i] == '\t') {
+            printf("Plat nomor tidak boleh mengandung spasi.\n\n");
+            return;
+        }
+    }
     printf("Masukkan lantai tujuan (1 atau 2): ");
     if (scanf("%d", &targetLantai) != 1) {
         while (getchar() != '\n');
