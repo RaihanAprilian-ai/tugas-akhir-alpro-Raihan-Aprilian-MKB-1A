@@ -1,0 +1,22 @@
+# Catatan Proses Untuk Pembuatan Sistem Parkir Cerdas
+
+## Hari Minggu Tanggal 29 November 2026 (Mencari ide) 
+* Brainstorming ide, mencari ide yang akan saya gunakan untuk project akhir alpro saya.
+
+## Hari Senin Tanggal 30 November 2026  (Membuat struktur)
+* Menbuat struktur pada Visual Studio Code, seperti membuat file `docs` dan `src`.
+
+## Hari Selasa Tanggal 1 Desember 2026 (Menyelesaikan beberapa Preogres)
+* Merancang iide untuk sorting dan searching.
+* Membuat fungsi apa saja yang akan saya gunakan untuk kode saya.
+* Menyelesaikan usulan masalah.
+* Menyelesaikan Rancangan.
+* Membuat sebagian kode pada src.
+
+## Hari Rabu Tanggal 2 Desember 2026 (Mmbuat beberapa kode void)
+* Membuat beberapa kode void pada src, dan juga menyelesaikan kendala pada kode tersebut. 
+
+## Hari Kamis Tanggal 3 Desember 2026 (Melanjutkan membuat kode)
+* Membuat kode `void parkirPilihanOperator` dan menyelesaikan beberapa masalah saat membuat kode ini
+* Membuat code `main` agar bisa menyelesaikan masalah kodingian di Visual Studio Code, bukan di online compiler lagi 
+* 

@@ -143,3 +143,55 @@ void parkirPilihanOperator(slotParkir slots[], int n) {
     cetakTiket(&slots[idx]);
 }
 
+int main(void) {
+    slotParkir slots[KAPASITAS_SLOT];
+    muatDataAwal(slots, KAPASITAS_SLOT);
+
+    int menu;
+    do {
+        printf("==============================================\n");
+        printf("     SISTEM PARKIR CERDAS MULTI-LANTAI        \n");
+        printf("==============================================\n");
+        printf("1. Parkir Kendaraan & Tiket\n");
+        printf("2. Tampilkan Seluruh Slot Parkir\n");
+        printf("3. Rekap & Persentase Okupansi Parkir\n");
+        printf("4. Urutkan Slot Berdasarkan Status\n");
+        printf("5. Keluarkan Kendaraan\n");
+        printf("0. Keluar Program\n\n");
+        printf("Pilih menu: ");
+
+        if (scanf("%d", &menu) != 1) {
+            while (getchar() != '\n');
+            printf("Input menu harus berupa angka.\n\n");
+            menu = -1;
+            continue;
+        }
+
+        switch (menu) {
+            case 1:
+                parkirPilihanOperator(slots, KAPASITAS_SLOT);
+                break;
+            case 2:
+                Fungsi(slots, KAPASITAS_SLOT);
+                break;
+            case 3:
+                Fungsi();
+                break;
+            case 4:
+                urutkanBerdasarkanStatus(slots, KAPASITAS_SLOT);
+                printf("\nDaftar slot berhasil diurutkan (TERISI di atas, lalu KOSONG).\n\n");
+                break;
+            case 5:
+                Fungsi();
+                break;
+            case 0:
+                printf("\nProgram selesai. Terima kasih.\n");
+                break;
+            default:
+                printf("\nPilihan menu tidak valid. Silakan pilih 0 - 5.\n\n");
+                break;
+        }
+    } while (menu != 0);
+
+    return 0;
+}
