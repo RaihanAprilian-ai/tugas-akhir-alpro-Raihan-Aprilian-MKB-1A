@@ -19,4 +19,5 @@
 ## Hari Kamis Tanggal 3 Desember 2026 (Melanjutkan membuat kode)
 * Membuat kode `void parkirPilihanOperator` dan menyelesaikan beberapa masalah saat membuat kode ini
 * Membuat code `main` agar bisa menyelesaikan masalah kodingian di Visual Studio Code, bukan di online compiler lagi 
-* 
+* Membuat kode untuk menampilkan semua slot parkir yang kosong dan yang terisi, juga membereskan masalah undifined saat membuat fungsi ini.
+*

@@ -143,6 +143,23 @@ void parkirPilihanOperator(slotParkir slots[], int n) {
     cetakTiket(&slots[idx]);
 }
 
+void tampilkanSemuaSlot(const slotParkir slots[], int n) {
+    if (n <= 0) {
+        printf("\nData slot kosong.\n\n");
+        return;
+    }
+    printf("\n--- DAFTAR SELURUH SLOT PARKIR (%d SLOT) ---\n", n);
+    for (int i = 0; i < n; i++) {
+        printf("Lantai %d | Slot #%02d | %-5s | %-6s | Plat: %s\n",
+               slots[i].lantai,
+               slots[i].nomorSlot,
+               slots[i].jenisKendaraan,
+               slots[i].terisi ? "TERISI" : "KOSONG",
+               slots[i].platNomor);
+    }
+    printf("\n");
+}
+
 int main(void) {
     slotParkir slots[KAPASITAS_SLOT];
     muatDataAwal(slots, KAPASITAS_SLOT);
@@ -172,7 +189,7 @@ int main(void) {
                 parkirPilihanOperator(slots, KAPASITAS_SLOT);
                 break;
             case 2:
-                Fungsi(slots, KAPASITAS_SLOT);
+                tampilkanSemuaSlo(slots, KAPASITAS_SLOT);
                 break;
             case 3:
                 Fungsi();
