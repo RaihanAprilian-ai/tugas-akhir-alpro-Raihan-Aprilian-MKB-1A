@@ -181,6 +181,38 @@ void tampilkanSemuaSlot(const slotParkir slots[], int n) {
     printf("\n");
 }
 
+void tampilkanRekapOkupansi(const slotParkir slots[], int n) {
+    int totalMotor = 0, terisiMotor = 0;
+    int totalMobil = 0, terisiMobil = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (strcmp(slots[i].jenisKendaraan, "MOTOR") == 0) {
+            totalMotor++;
+            if (slots[i].terisi) terisiMotor++;
+        } else if (strcmp(slots[i].jenisKendaraan, "MOBIL") == 0) {
+            totalMobil++;
+            if (slots[i].terisi) terisiMobil++;
+        }
+    }
+
+    int kosongMotor = totalMotor - terisiMotor;
+    int kosongMobil = totalMobil - terisiMobil;
+    int totalTerisi = terisiMotor + terisiMobil;
+    int totalKosong = n - totalTerisi;
+
+    double persenMotor = (totalMotor > 0) ? ((double)terisiMotor / totalMotor) * 100.0 : 0.0;
+    double persenMobil = (totalMobil > 0) ? ((double)terisiMobil / totalMobil) * 100.0 : 0.0;
+    double persenTotal = (n > 0) ? ((double)totalTerisi / n) * 100.0 : 0.0;
+
+    printf("\n=== REKAP & OKUPANSI PARKIR ===\n");
+    printf("MOTOR : %d terisi, %d kosong dari %d slot (Okupansi: %.1f%%)\n",
+           terisiMotor, kosongMotor, totalMotor, persenMotor);
+    printf("MOBIL : %d terisi, %d kosong dari %d slot (Okupansi: %.1f%%)\n",
+           terisiMobil, kosongMobil, totalMobil, persenMobil);
+    printf("TOTAL : %d terisi, %d kosong dari %d slot (Okupansi: %.1f%%)\n\n",
+           totalTerisi, totalKosong, n, persenTotal);
+}
+
 int main(void) {
     slotParkir slots[KAPASITAS_SLOT];
     muatDataAwal(slots, KAPASITAS_SLOT);
@@ -213,7 +245,7 @@ int main(void) {
                 tampilkanSemuaSlo(slots, KAPASITAS_SLOT);
                 break;
             case 3:
-                Fungsi();
+                tampilkanRekapOkupansi(slots, KAPASITAS_SLOT);
                 break;
             case 4:
                 urutkanBerdasarkanStatus(slots, KAPASITAS_SLOT);
